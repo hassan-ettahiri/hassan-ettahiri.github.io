@@ -104,7 +104,7 @@ function repaint(seen) {
     g.fillStyle = '#6a55b8'; g.fillRect(0, 0, 100, H);
     disc(g, COIN, 50, H * .47, small ? 19 : 25); for (let i = 0; i < 24; i++) { const a = i * TAU / 24, r = small ? 21 : 27.5; line(g, COIN, 1.1, 50 + Math.cos(a) * r, H * .47 + Math.sin(a) * r, 50 + Math.cos(a) * (r + 3 + i % 2 * 2.5), H * .47 + Math.sin(a) * (r + 3 + i % 2 * 2.5)); }
     const put = (s, y, max, size, c) => { g.save(); g.lineJoin = 'round'; const z = fit(g, s, 50, y, max, size, c); g.textAlign = 'center'; g.strokeStyle = INK; g.lineWidth = z * .16; g.strokeText(s, 50, y); g.fillStyle = c; g.fillText(s, 50, y); g.restore(); };
-    put('Hassan', small ? H * .44 : 18, fitW, 22, PAPER); put('Ettahiri', small ? H * .44 + 8.6 : 32.6, fitW, 20, PAPER); { const y = small ? H * .44 + 13.8 : 38.8, wd = fitW * (small ? 1 : .74), z = small ? 2.6 : 5; box(g, INK, 50 - wd / 2, y - z * 1.05, wd, z * 1.5); fit(g, 'CTO at Inbat Technologies', 50, y, wd * .92, z, COIN); }
+    put('Hassan', small ? H * .44 : 18, fitW, 22, PAPER); put('Ettahiri', small ? H * .44 + 8.6 : 32.6, fitW, 20, PAPER); { const y = small ? H * .44 + 13.8 : 38.8, wd = fitW * (small ? .8 : .56), z = small ? 2.6 : 5; box(g, INK, 50 - wd / 2, y - z * 1.05, wd, z * 1.5); fit(g, 'Software engineer', 50, y, wd * .92, z, COIN); }
   }, 240); metal.map.anisotropy = 16; metal.needsUpdate = true;
   name.material.map?.dispose(); name.material.map = paint(HALF * 2 - .3, .98, (g, H) => {
     g.fillStyle = COIN; g.fillRect(0, 0, 100, H); g.strokeStyle = INK; g.lineWidth = .35; g.strokeRect(.7, .7, 98.6, H - 1.4);
@@ -145,11 +145,11 @@ function receipt(item) {
 function pay() {
   if (held) letGo(); say(taken.length ? 'For you? On the house. Just say salam.' : 'Nothing yet? Then at least say salam.');
   print(el('h2', { textContent: taken.length ? 'Thank you!' : 'Just looking?' }), ...taken.map(i => row(i.name, i.tech.split(',')[0])), el('hr'), el('div', { className: 'row total' }, el('span', { textContent: 'Total' }), el('span', { textContent: '1 salam' })),
-    el('p', { textContent: 'Pay by message. I’m Hassan Ettahiri, CTO at Inbat Technologies.' }), el('p', { className: 'links' }, ext('https://www.linkedin.com/in/hassan-ettahiri/', 'LinkedIn'), ext('https://github.com/hassan-ettahiri', 'GitHub')), el('div', { className: 'keys' }, button('Keep shopping', putBack, true)));
+    el('p', { textContent: 'Pay by message. I’m Hassan Ettahiri.' }), el('p', { className: 'links' }, ext('https://www.linkedin.com/in/hassan-ettahiri/', 'LinkedIn'), ext('https://github.com/hassan-ettahiri', 'GitHub')), el('div', { className: 'keys' }, button('Keep shopping', putBack, true)));
 }
 function about() {
   if (held) letGo(); say('That’s me. I don’t come in other sizes.');
-  print(el('h2', { textContent: 'Hassan Ettahiri' }), el('p', { className: 'tech', textContent: 'CTO at Inbat Technologies' }), el('p', { textContent: 'I lead the technology and still write the code. I like knowing what happens under the framework, so I have written a chat server, a shell and a 3D renderer from scratch, alongside web platforms and desktop apps for shops and schools.' }), el('hr'),
+  print(el('h2', { textContent: 'Hassan Ettahiri' }), el('p', { className: 'tech', textContent: 'Software engineer' }), el('p', { textContent: 'I like knowing what happens under the framework, so I have written a chat server, a shell and a 3D renderer from scratch, alongside web platforms and desktop apps for shops and schools.' }), el('hr'),
     ...STACK.map(([a, b]) => el('div', { className: 'fact' }, el('strong', { textContent: a }), el('span', { textContent: b }))), el('div', { className: 'keys' }, button('Get in touch', pay, true), button('Back to the shelves', putBack)));
 }
 
