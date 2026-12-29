@@ -1,5 +1,5 @@
-// One entry = one full-screen frame, in this order. Leave out "repo" for private work: no link is shown.
-// art(g, t) draws on a 100 x 100 canvas. t goes from 0 to 1 while the frame arrives and holds.
+// The ten big projects. Leave out "repo" for private work: no link is shown.
+// art(g, t) draws the picture on the packaging, on a 100 x 100 canvas. t = 1 is the finished picture.
 const INK = '#160a33', PAPER = '#fff7e6', COIN = '#ffc83d', CORAL = '#ff5f4a', SKY = '#74c8f5', PINK = '#ff9fbd', PLUM = '#231349', NIGHT = '#0f0628', WOOD = '#9c6038', ORANGE = '#f08a3c', BLUE = '#4a7fd6';
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -182,7 +182,7 @@ const PROJECTS = [
   },
 ];
 
-// [name, text, repo]. Without a repo the name is plain text.
+// [name, text, repo]. Without a repo there is no link.
 const OTHERS = [
   ['Philosophers', 'C. Threads share forks, guarded by mutexes and a monitor.', 'philo'],
   ['so_long', 'C. A 2D tile game with Pac-Man sprites, coins and enemies.', 'so_long'],
