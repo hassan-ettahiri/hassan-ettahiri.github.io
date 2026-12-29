@@ -34,7 +34,7 @@ button { font: inherit; font-weight: 700; color: inherit; background: none; bord
 #paper.go { animation: print 1.05s steps(14); }
 @keyframes print { from { transform: translateY(100%); } }
 #paper .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 2px dashed; font-size: 13px; }
-#paper .top strong { font: 400 15px/1 var(--display); }
+#paper .top strong { white-space: nowrap; font: 400 14px/1 var(--display); }
 #paper h2 { margin-top: 20px; font-size: 32px; }
 #paper p { margin-top: 12px; }
 #paper .tech { font-weight: 700; margin-top: 8px; }

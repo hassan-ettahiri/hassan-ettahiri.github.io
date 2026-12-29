@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const ARABIC = 'Lalezar, Tahoma, sans-serif', find = name => GOODS.find(g => g.name === name);
 const canvas = $('shop');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });      // throws without WebGL: the plain list stays up
-await Promise.all([photo.decode(), document.fonts.load('20px "Dela Gothic One"'), document.fonts.load('20px Lalezar', 'حانوت')].map(p => p.catch(() => {})));
+await Promise.all([photo.decode(), document.fonts.load('20px "Dela Gothic One"'), document.fonts.load('20px Lalezar', 'بقالة')].map(p => p.catch(() => {})));
 
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.localClippingEnabled = true;
@@ -108,7 +108,7 @@ function repaint(seen) {
   }, 240); metal.map.anisotropy = 16; metal.needsUpdate = true;
   name.material.map?.dispose(); name.material.map = paint(HALF * 2 - .3, .98, (g, H) => {
     g.fillStyle = COIN; g.fillRect(0, 0, 100, H); g.strokeStyle = INK; g.lineWidth = .35; g.strokeRect(.7, .7, 98.6, H - 1.4);
-    if (small) { fit(g, 'حانوت حسن', 50, 8, fitW * .92, 8, INK, ARABIC); } else { fit(g, 'Hanout Hassan', 5, 8, 50, 6.6, INK, undefined, 'left'); fit(g, 'حانوت حسن', 95, 8.2, 40, 9, '#c4381f', ARABIC, 'right'); }
+    if (small) { fit(g, 'بقالة الكود', 50, 8, fitW * .92, 8, INK, ARABIC); } else { fit(g, 'Épicerie du Code', 4, 7.6, 58, 6.6, INK, undefined, 'left'); fit(g, 'بقالة الكود', 96, 8, 31, 9, '#c4381f', ARABIC, 'right'); }
   }, 200); name.material.needsUpdate = true;
 }
 
@@ -131,7 +131,7 @@ const row = (a, b) => el('div', { className: 'row' }, el('span', { textContent: 
 let printing = 0;
 function print(...lines) {
   const paper = $('paper'); clearTimeout(printing);
-  paper.replaceChildren(el('div', { className: 'top' }, el('strong', { textContent: 'Hanout Hassan' }), el('span', { textContent: now() })), ...lines);
+  paper.replaceChildren(el('div', { className: 'top' }, el('strong', { textContent: 'Épicerie du Code' }), el('span', { textContent: now() })), ...lines);
   $('till').hidden = false; $('till').scrollTop = 0; paper.classList.remove('go'); void paper.offsetWidth; paper.classList.add('go'); $('till').classList.add('on'); document.body.classList.add('busy');
   beep(1240); beep(1660, .1, .14); for (let i = 0; i < 6; i++) setTimeout(() => noise(.07, 2400, 1900, .05), 260 + i * 130);
 }
